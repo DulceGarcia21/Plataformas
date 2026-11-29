@@ -399911,6 +399911,10 @@ PrefabInstance:
       propertyPath: capaSuelo.m_Bits
       value: 64
       objectReference: {fileID: 0}
+    - target: {fileID: 6086758699715732698, guid: 24b551705eb53d244b8791584c4f708a, type: 3}
+      propertyPath: tiempoEntreAtaques
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7103029555931176298, guid: 24b551705eb53d244b8791584c4f708a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.97
@@ -400107,7 +400111,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2469356640033991003, guid: 3bab1505903317d46a8f1a5fd9d548bb, type: 3}
       propertyPath: orthographic size
-      value: 7.066184
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 4172316613569428524, guid: 3bab1505903317d46a8f1a5fd9d548bb, type: 3}
       propertyPath: m_LocalPosition.x

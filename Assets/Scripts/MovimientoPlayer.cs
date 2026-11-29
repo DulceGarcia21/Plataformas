@@ -77,30 +77,33 @@ public class MovimientoPlayer : MonoBehaviour
         dirMov = new Vector2(movX, 0).normalized;
         rb.linearVelocity = new Vector2(dirMov.x * velMov, rb.linearVelocity.y);
 
-        if (movX != 0)
+        if (!CAD.disparando)
         {
-            AnimacionesPlayer(dirMov.x);
-            if (movX > 0)
+            if (movX != 0)
             {
-                dirIdle = 1;
-                dirAtaque = 1;
+                AnimacionesPlayer(dirMov.x);
+                if (movX > 0)
+                {
+                    dirIdle = 1;
+                    dirAtaque = 1;
+                }
+                else
+                {
+                    dirIdle = -1;
+                    dirAtaque = 2;
+                }
             }
             else
             {
-                dirIdle = -1;
-                dirAtaque = 2;
-            }
-        }
-        else
-        {
-            anim.SetBool("corriendo", false);
-            if (dirIdle == 1)
-            {
-                AnimacionesPlayer(0);
-            }
-            else if (dirIdle == -1)
-            {
-                AnimacionesPlayer(-10);
+                anim.SetBool("corriendo", false);
+                if (dirIdle == 1)
+                {
+                    AnimacionesPlayer(0);
+                }
+                else if (dirIdle == -1)
+                {
+                    AnimacionesPlayer(-10);
+                }
             }
         }
 
@@ -144,7 +147,7 @@ public class MovimientoPlayer : MonoBehaviour
         anim.SetFloat("movX", n);
     }
 
-    // Dibuja un círculo rojo en la escena para calibrar el detector
+
     private void OnDrawGizmos()
     {
         if (puntoSuelo != null)

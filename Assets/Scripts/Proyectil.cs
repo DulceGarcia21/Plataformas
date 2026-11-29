@@ -3,6 +3,7 @@ using UnityEngine;
 public class Proyectil : MonoBehaviour
 {
     [SerializeField] private float velocidad = 8.0f;
+    [SerializeField] private float tiempoMaximoVida = 3.0f; // Seguro adicional por si no sale de cámara
     public int direccion = 1;
     private SpriteRenderer spriteRenderer;
 
@@ -13,7 +14,10 @@ public class Proyectil : MonoBehaviour
 
     void Start()
     {
-        // Si va a la izquierda (2), volteamos el sprite horizontalmente  
+        // Seguro de vida: si por alguna razón se queda atrapado dentro de la pantalla, desaparece solo
+        Destroy(gameObject, tiempoMaximoVida);
+
+        // Si va a la izquierda (2), volteamos el sprite horizontalmente
         if (direccion == 2 && spriteRenderer != null)
         {
             spriteRenderer.flipX = true;
@@ -23,20 +27,26 @@ public class Proyectil : MonoBehaviour
     void FixedUpdate()
     {
         if (direccion == 1)
-        { // Derecha  
+        { // Derecha
             transform.position += new Vector3(1, 0, 0) * Time.deltaTime * velocidad;
         }
         else if (direccion == 2)
-        { // Izquierda  
+        { // Izquierda
             transform.position += new Vector3(-1, 0, 0) * Time.deltaTime * velocidad;
         }
+    }
+
+    // Se ejecuta automáticamente en cuanto la bola sale por completo de la vista de la cámara
+    private void OnBecameInvisible()
+    {
+        Destroy(gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("limites"))
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
         if (collision.CompareTag("enemigo"))
         {
@@ -45,7 +55,7 @@ public class Proyectil : MonoBehaviour
             {
                 enemigo.TomarDanioDistancia(1);
             }
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
     }
 }
