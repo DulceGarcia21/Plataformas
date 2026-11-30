@@ -11,10 +11,14 @@ public class ControladorAudio : MonoBehaviour
     public Sprite spriteMuteado;
 
     private bool estaMuteado = false;
-    private float volumenAnterior = 1f;
+    private float volumenGuardado = 1f;
 
     void Start()
     {
+        // 1. Recupera el volumen y el estado de silencio guardados
+        volumenGuardado = PlayerPrefs.GetFloat("VolumenMusica", 1f);
+        estaMuteado = PlayerPrefs.GetInt("MusicaMuteada", 0) == 1;
+
         if (audioSource != null)
         {
             if (musicaFondo != null)
@@ -24,46 +28,52 @@ public class ControladorAudio : MonoBehaviour
                 audioSource.Play();
             }
 
-            if (sliderVolumen != null)
-            {
-                sliderVolumen.value = audioSource.volume;
-                sliderVolumen.onValueChanged.AddListener(CambiarVolumen);
-            }
+            audioSource.volume = volumenGuardado;
+            audioSource.mute = estaMuteado;
+        }
 
-            if (botonMute != null)
-            {
-                botonMute.onClick.AddListener(AlternarMute);
-                ActualizarSpriteBoton();
-            }
+        // Aplica el volumen global (música + efectos)
+        AudioListener.volume = estaMuteado ? 0f : volumenGuardado;
+
+        if (sliderVolumen != null)
+        {
+            sliderVolumen.value = volumenGuardado;
+            sliderVolumen.onValueChanged.AddListener(CambiarVolumen);
+        }
+
+        if (botonMute != null)
+        {
+            botonMute.onClick.AddListener(AlternarMute);
+            ActualizarSpriteBoton();
         }
     }
 
     public void CambiarVolumen(float valor)
     {
+        volumenGuardado = valor;
+        PlayerPrefs.SetFloat("VolumenMusica", volumenGuardado);
+        PlayerPrefs.Save();
+
         if (!estaMuteado)
         {
-            audioSource.volume = valor;
+            if (audioSource != null) audioSource.volume = volumenGuardado;
+            AudioListener.volume = volumenGuardado;
         }
     }
 
     public void AlternarMute()
     {
         estaMuteado = !estaMuteado;
+        PlayerPrefs.SetInt("MusicaMuteada", estaMuteado ? 1 : 0);
+        PlayerPrefs.Save();
 
-        if (estaMuteado)
+        if (audioSource != null)
         {
-            volumenAnterior = audioSource.volume;
-            audioSource.volume = 0f;
-        }
-        else
-        {
-            audioSource.volume = volumenAnterior;
-            if (sliderVolumen != null)
-            {
-                sliderVolumen.value = volumenAnterior;
-            }
+            audioSource.mute = estaMuteado;
+            audioSource.volume = volumenGuardado;
         }
 
+        AudioListener.volume = estaMuteado ? 0f : volumenGuardado;
         ActualizarSpriteBoton();
     }
 

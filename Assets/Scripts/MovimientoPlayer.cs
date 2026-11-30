@@ -35,10 +35,10 @@ public class MovimientoPlayer : MonoBehaviour
 
     void Update()
     {
-        // 1. Detección física instantánea de alta precisión
+       
         estaEnSuelo = Physics2D.OverlapCircle(puntoSuelo.position, radioSuelo, capaSuelo);
 
-        // 2. Si toca el suelo y está cayendo o quieto, se reinician los saltos
+
         if (estaEnSuelo && rb.linearVelocity.y <= 0.1f)
         {
             numSaltos = 0;
@@ -47,8 +47,8 @@ public class MovimientoPlayer : MonoBehaviour
             anim.SetBool("saltandoIzq", false);
         }
 
-        // 3. Control del salto doble
-        if (Input.GetButtonDown("Jump"))
+        
+        if (Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.UpArrow))
         {
             if (numSaltos < 2)
             {

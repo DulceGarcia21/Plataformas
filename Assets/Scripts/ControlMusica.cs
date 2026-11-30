@@ -6,72 +6,96 @@ public class ControladorMusica : MonoBehaviour
     public AudioSource musicaNivel;
     public AudioClip cancionNivel;
     public Slider sliderVolumen;
-    
+
     public Button botonSilenciar;
     public Sprite spriteActivado;
     public Sprite spriteSilenciado;
-    
+
     private bool estaSilenciado = false;
     private bool estaPausado = false;
+    private float volumenGuardado = 1f;
 
-    void Start()
+    void Awake()
     {
-        if (musicaNivel != null && cancionNivel != null)
-        {
-            musicaNivel.clip = cancionNivel;
-        }
+        // Lee la configuración guardada antes de que inicie el primer fotograma
+        volumenGuardado = PlayerPrefs.GetFloat("VolumenMusica", 1f);
+        estaSilenciado = PlayerPrefs.GetInt("MusicaMuteada", 0) == 1;
 
-        float volumenGuardado = PlayerPrefs.GetFloat("VolumenMusica", 1f);
-        
-        if (sliderVolumen != null)
-        {
-            sliderVolumen.value = volumenGuardado;
-            sliderVolumen.onValueChanged.AddListener(CambiarVolumen);
-        }
+        AudioListener.volume = estaSilenciado ? 0f : volumenGuardado;
 
         if (musicaNivel != null)
         {
-            musicaNivel.volume = volumenGuardado;
-            if (!musicaNivel.isPlaying)
+            if (cancionNivel != null)
             {
-                musicaNivel.loop = true;
-                musicaNivel.Play();
+                musicaNivel.clip = cancionNivel;
             }
+
+            musicaNivel.volume = volumenGuardado;
+            musicaNivel.mute = estaSilenciado;
+            musicaNivel.loop = true;
         }
+    }
+
+    void Start()
+    {
+        if (sliderVolumen != null)
+        {
+            // Coloca la barra en su posición sin disparar eventos prematuros
+            sliderVolumen.SetValueWithoutNotify(volumenGuardado);
+            sliderVolumen.onValueChanged.RemoveListener(CambiarVolumen);
+            sliderVolumen.onValueChanged.AddListener(CambiarVolumen);
+        }
+
+        if (musicaNivel != null && !musicaNivel.isPlaying)
+        {
+            musicaNivel.Play();
+        }
+
+        AudioListener.volume = estaSilenciado ? 0f : volumenGuardado;
+        ActualizarSpriteBoton();
     }
 
     public void CambiarVolumen(float valor)
     {
-        if (musicaNivel != null)
-        {
-            musicaNivel.volume = valor;
-        }
-        PlayerPrefs.SetFloat("VolumenMusica", valor);
+        volumenGuardado = valor;
+        PlayerPrefs.SetFloat("VolumenMusica", volumenGuardado);
         PlayerPrefs.Save();
+
+        if (!estaSilenciado)
+        {
+            if (musicaNivel != null)
+            {
+                musicaNivel.volume = volumenGuardado;
+                if (!musicaNivel.isPlaying) musicaNivel.Play();
+            }
+            AudioListener.volume = volumenGuardado;
+        }
     }
 
     public void AlternarSilencio()
     {
         estaSilenciado = !estaSilenciado;
+        PlayerPrefs.SetInt("MusicaMuteada", estaSilenciado ? 1 : 0);
+        PlayerPrefs.Save();
 
         if (musicaNivel != null)
         {
             musicaNivel.mute = estaSilenciado;
+            musicaNivel.volume = volumenGuardado;
         }
 
+        AudioListener.volume = estaSilenciado ? 0f : volumenGuardado;
+        ActualizarSpriteBoton();
+    }
+
+    private void ActualizarSpriteBoton()
+    {
         if (botonSilenciar != null)
         {
             Image imagenBoton = botonSilenciar.GetComponent<Image>();
             if (imagenBoton != null)
             {
-                if (estaSilenciado)
-                {
-                    imagenBoton.sprite = spriteSilenciado;
-                }
-                else
-                {
-                    imagenBoton.sprite = spriteActivado;
-                }
+                imagenBoton.sprite = estaSilenciado ? spriteSilenciado : spriteActivado;
             }
         }
     }
