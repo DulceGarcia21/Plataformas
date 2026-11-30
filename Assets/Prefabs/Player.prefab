@@ -350,7 +350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CAD
   proyectil: {fileID: 8420856691777286945, guid: 9c53ea5e0c3bc6e4dbec0d73814c888a, type: 3}
-  fuegosIniciales: 5
+  fuegosIniciales: 10
   tiempoEntreAtaques: 1.25
   retrasoDisparo: 0.75
   tiempoSigAtaque: 0
