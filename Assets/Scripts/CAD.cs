@@ -1,11 +1,14 @@
-using System.Collections; // Necesario para usar Corrutinas
+using System.Collections;
 using UnityEngine;
 
 public class CAD : MonoBehaviour
 {
     [SerializeField] private GameObject proyectil;
+    [SerializeField] private int fuegosIniciales = 0; // Empieza en 0 (puedes cambiarlo en el Inspector para pruebas)
+    private int fuegosActuales;
+
     public float tiempoEntreAtaques = 0.5f;
-    [SerializeField] private float retrasoDisparo = 0.2f; // <-- Ajusta aquí cuánto tarda en salir la bola
+    [SerializeField] private float retrasoDisparo = 0.35f;
     public float tiempoSigAtaque;
     private Animator anim;
     public Transform puntoEmision;
@@ -13,9 +16,18 @@ public class CAD : MonoBehaviour
     public static bool disparando = false;
     public int dirDisparo = 0;
 
+    private SaludPlayer saludPlayer;
+
     void Start()
     {
         anim = GetComponent<Animator>();
+        saludPlayer = GetComponent<SaludPlayer>();
+        fuegosActuales = fuegosIniciales;
+
+        if (saludPlayer != null)
+        {
+            saludPlayer.ActualizarHUD();
+        }
     }
 
     void Update()
@@ -29,8 +41,16 @@ public class CAD : MonoBehaviour
             disparando = false;
         }
 
-        if (Input.GetButtonDown("Fire2") && tiempoSigAtaque <= 0)
+        // Solo permite disparar si tiene al menos 1 fuego disponible
+        if (Input.GetButtonDown("Fire2") && tiempoSigAtaque <= 0 && fuegosActuales > 0)
         {
+            // Descuenta 1 fuego y actualiza el contador en pantalla
+            fuegosActuales--;
+            if (saludPlayer != null)
+            {
+                saludPlayer.ActualizarHUD();
+            }
+
             // 1. Congela la dirección exacta en el momento del clic
             dirDisparo = (MovimientoPlayer.dirAtaque == 2) ? 2 : 1;
 
@@ -50,12 +70,20 @@ public class CAD : MonoBehaviour
         }
     }
 
+    public void AgregarFuegos(int cantidad)
+    {
+        fuegosActuales += cantidad;
+        if (saludPlayer != null)
+        {
+            saludPlayer.ActualizarHUD();
+        }
+    }
+
+    public int GetFuegosActuales() => fuegosActuales;
+
     private IEnumerator DispararConRetraso()
     {
-        // Espera el tiempo exacto para empatar con el frame de la animación
         yield return new WaitForSeconds(retrasoDisparo);
-
-        // Crea la bola usando la dirección que quedó guardada al hacer clic
         EmiteProyectil();
     }
 

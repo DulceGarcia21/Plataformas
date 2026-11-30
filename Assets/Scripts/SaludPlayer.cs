@@ -146,9 +146,12 @@ public class SaludPlayer : MonoBehaviour
             int puntos = ScoreManager.Instancia != null ? ScoreManager.Instancia.GetPuntos() : 0;
             int saludVisual = Mathf.Max(0, corazonesActuales);
 
+            CAD ataqueDistancia = GetComponent<CAD>();
+            int fuegos = ataqueDistancia != null ? ataqueDistancia.GetFuegosActuales() : 0;
+
             string corazones = new string('♥', saludVisual) + new string('♡', maxCorazones - saludVisual);
-            
-            textoHUD.text = $"SALUD: {corazones} ({saludVisual}/{maxCorazones})\nPUNTOS: {puntos:D6}";
+
+            textoHUD.text = $"SALUD: {corazones} ({saludVisual}/{maxCorazones})\nFUEGOS: {fuegos}\nPUNTOS: {puntos:D6}";
         }
     }
 
