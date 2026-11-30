@@ -65,6 +65,20 @@ public class SaludPlayer : MonoBehaviour
                 ActualizarHUD();
             }
         }
+  
+        if (Input.GetKeyDown(KeyCode.Alpha5) || Input.GetKeyDown(KeyCode.Keypad5))
+        {
+            Curar(1);
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha6) || Input.GetKeyDown(KeyCode.Keypad6))
+        {
+            CAD ataqueDistancia = GetComponent<CAD>();
+            if (ataqueDistancia != null)
+            {
+                ataqueDistancia.AgregarFuegos(1);
+            }
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
