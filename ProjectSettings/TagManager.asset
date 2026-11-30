@@ -7,6 +7,7 @@ TagManager:
   - suelo
   - enemigo
   - trampa
+  - limites
   layers:
   - Default
   - TransparentFX
