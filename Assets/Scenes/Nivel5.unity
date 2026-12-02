@@ -151517,8 +151517,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2054831003}
     - target: {fileID: 3332875471160880461, guid: 947ed377f5fb0fa42982a5777eefe62c, type: 3}
+      propertyPath: numeroNivelActual
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3332875471160880461, guid: 947ed377f5fb0fa42982a5777eefe62c, type: 3}
       propertyPath: nombreEscenaSiguiente
-      value: Nivel4
+      value: Nivel6
       objectReference: {fileID: 0}
     - target: {fileID: 3346008564001580868, guid: 947ed377f5fb0fa42982a5777eefe62c, type: 3}
       propertyPath: m_LocalPosition.x

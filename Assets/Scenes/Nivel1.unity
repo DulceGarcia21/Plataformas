@@ -224253,7 +224253,7 @@ GameObject:
   - component: {fileID: 1968477865}
   - component: {fileID: 1968477864}
   m_Layer: 0
-  m_Name: Square
+  m_Name: findeljuego
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

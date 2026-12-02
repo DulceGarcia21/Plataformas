@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemigoMurcielago
   vidaMax: 1
   danioContacto: 1
-  puntosAlMorir: 100
+  puntosAlMorir: 300
   distanciaDeteccion: 10
   velocidadCaida: 5
   velocidadVuelo: 4
