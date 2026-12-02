@@ -7678,6 +7678,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6086758699715732698, guid: 24b551705eb53d244b8791584c4f708a, type: 3}
+      propertyPath: fuegosIniciales
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7103029555931176298, guid: 24b551705eb53d244b8791584c4f708a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9
